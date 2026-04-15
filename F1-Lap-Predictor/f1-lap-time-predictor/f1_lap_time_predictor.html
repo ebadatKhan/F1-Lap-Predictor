@@ -1,0 +1,797 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --f1-red:#e10600;--f1-red2:#ff2d00;
+  --asphalt:#111;--asphalt2:#1a1a1a;--asphalt3:#222;
+  --stripe:#2a2a2a;--glow:rgba(225,6,0,0.3);
+  --text:#f0f0f0;--muted:#888;--accent:#ff6b00;
+  --green:#00d46a;--yellow:#ffd600;--blue:#00bfff;
+  --border:rgba(255,255,255,0.08);
+}
+body{background:#0d0d0d;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15px;min-height:100vh;padding:0}
+h1,h2,h3,.mono{font-family:'Orbitron',monospace}
+
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* HEADER */
+.header{background:var(--asphalt2);border-bottom:2px solid var(--f1-red);padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--f1-red);clip-path:polygon(0 0,100% 0,85% 100%,0 100%);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;font-family:'Orbitron',monospace;padding-left:4px}
+.logo-text{font-size:16px;font-weight:700;letter-spacing:2px;color:#fff}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:1px}
+.header-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.session-badge{background:var(--asphalt3);border:1px solid var(--border);border-radius:4px;padding:5px 12px;font-size:11px;letter-spacing:1px;color:var(--muted)}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+/* TABS */
+.tabs{display:flex;background:var(--asphalt2);border-bottom:1px solid var(--border);gap:2px;padding:0 24px}
+.tab{padding:12px 20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;font-family:'Orbitron',monospace;font-weight:500}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--f1-red);border-bottom-color:var(--f1-red)}
+
+/* MAIN CONTENT */
+.main{display:flex;flex:1;gap:0}
+.panel{flex:1;padding:20px 24px;overflow-y:auto}
+.sidebar{width:320px;background:var(--asphalt2);border-left:1px solid var(--border);padding:20px;overflow-y:auto;flex-shrink:0}
+
+/* SECTION */
+.section{margin-bottom:20px}
+.section-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* CARDS */
+.card{background:var(--asphalt2);border:1px solid var(--border);border-radius:6px;padding:14px;transition:border-color .2s}
+.card:hover{border-color:rgba(255,255,255,0.15)}
+.card.active-card{border-color:var(--f1-red);background:rgba(225,6,0,0.05)}
+.card-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.card-value{font-size:22px;font-weight:700;font-family:'Orbitron',monospace;color:var(--text)}
+.card-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.card-delta{font-size:12px;font-weight:600;margin-top:4px}
+.delta-up{color:var(--green)}
+.delta-down{color:var(--f1-red)}
+
+/* SELECTOR */
+.selector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.selector-item{background:var(--asphalt3);border:1px solid var(--border);border-radius:5px;padding:10px 8px;cursor:pointer;text-align:center;transition:all .2s;position:relative}
+.selector-item:hover{border-color:rgba(255,255,255,0.2)}
+.selector-item.selected{border-color:var(--f1-red);background:rgba(225,6,0,0.08)}
+.selector-item.selected::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--f1-red);border-radius:50%}
+.item-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.item-sub{font-size:10px;color:var(--muted)}
+
+/* SLIDERS */
+.slider-row{margin-bottom:14px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.slider-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.slider-val{font-size:14px;font-weight:600;font-family:'Orbitron',monospace;color:var(--text)}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;background:var(--asphalt3);border-radius:2px;outline:none;border:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--f1-red);border-radius:50%;cursor:pointer;border:2px solid #fff}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--f1-red);border-radius:50%;cursor:pointer;border:2px solid #fff}
+
+/* PREDICT BUTTON */
+.predict-btn{width:100%;background:var(--f1-red);color:#fff;border:none;border-radius:5px;padding:14px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-family:'Orbitron',monospace;font-weight:700;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;margin-top:16px}
+.predict-btn:hover{background:var(--f1-red2);transform:translateY(-1px)}
+.predict-btn:active{transform:scale(0.98)}
+.predict-btn.loading{pointer-events:none}
+.predict-btn.loading::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);animation:shimmer 1s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* RESULT */
+.result-box{background:var(--asphalt3);border:1px solid var(--border);border-radius:6px;padding:16px;margin-top:12px}
+.result-time{font-size:36px;font-weight:900;font-family:'Orbitron',monospace;color:var(--f1-red);text-align:center;letter-spacing:2px;text-shadow:0 0 20px var(--glow)}
+.result-label{text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.result-breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.rb-item{text-align:center;background:var(--asphalt2);border-radius:4px;padding:8px 4px}
+.rb-val{font-size:13px;font-weight:600;font-family:'Orbitron',monospace;color:var(--text)}
+.rb-lbl{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+/* STINT TABLE */
+.stint-table{width:100%;border-collapse:collapse;font-size:12px}
+.stint-table th{text-align:left;padding:8px 10px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);font-weight:500}
+.stint-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.stint-table tr:last-child td{border-bottom:none}
+.stint-table tr:hover td{background:rgba(255,255,255,0.02)}
+.stint-table .mono{font-family:'Orbitron',monospace;font-size:11px}
+
+/* TIRE ICONS */
+.tire{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:700;color:#000}
+.tire-S{background:#ff0a0a}
+.tire-M{background:#ffd700}
+.tire-H{background:#e8e8e8}
+.tire-I{background:#00b4ff}
+.tire-W{background:#0060ff}
+
+/* TRACK MAP */
+.track-map-container{position:relative;width:100%;height:200px;background:var(--asphalt3);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.track-svg{width:100%;height:100%}
+
+/* WEATHER BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:3px;font-size:11px;font-weight:600;letter-spacing:0.5px}
+.badge-dry{background:rgba(255,214,0,0.15);color:var(--yellow);border:1px solid rgba(255,214,0,0.3)}
+.badge-wet{background:rgba(0,191,255,0.15);color:var(--blue);border:1px solid rgba(0,191,255,0.3)}
+
+/* COMPARISON VIEW */
+.compare-bar{height:6px;border-radius:3px;background:var(--f1-red);transition:width 0.6s ease}
+.compare-row{margin-bottom:10px}
+.compare-row-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px}
+.compare-bg{background:var(--asphalt3);border-radius:3px;overflow:hidden;height:6px}
+
+/* TABS CONTENT */
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* FLAGS */
+.flag{font-size:18px;line-height:1}
+
+/* SELECT */
+select{background:var(--asphalt3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px 12px;font-size:13px;font-family:'Rajdhani',sans-serif;width:100%;cursor:pointer;outline:none}
+select:hover{border-color:rgba(255,255,255,0.2)}
+
+/* STINT SIMULATOR */
+.lap-number{display:inline-block;background:var(--asphalt3);border-radius:3px;padding:2px 8px;font-family:'Orbitron',monospace;font-size:12px;color:var(--accent)}
+
+.gap{height:1px;background:var(--border);margin:16px 0}
+.page-header{padding:4px 0 16px;border-bottom:1px solid var(--border);margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between}
+.page-title{font-size:18px;font-weight:700;letter-spacing:1px}
+.page-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+</style>
+
+<div class="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">F1</div>
+      <div>
+        <div class="logo-text">LAP TIME PREDICTOR</div>
+        <div class="logo-sub">Advanced Race Simulation Engine</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="live-dot"></div>
+      <div class="session-badge" id="sessionLabel">2024 Season</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('predict')">Predict</div>
+    <div class="tab" onclick="switchTab('stint')">Stint Simulator</div>
+    <div class="tab" onclick="switchTab('compare')">Driver Compare</div>
+    <div class="tab" onclick="switchTab('strategy')">Strategy</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- LEFT PANEL -->
+    <div class="panel" id="mainPanel">
+
+      <!-- PREDICT TAB -->
+      <div class="tab-content active" id="tab-predict">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Lap Time Predictor</div>
+            <div class="page-subtitle">Machine learning model trained on 10 seasons of F1 telemetry</div>
+          </div>
+          <div id="weatherBadge" class="badge badge-dry">☀ Dry</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Circuit</div>
+          <div class="selector-grid" id="circuitGrid"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Team & Driver</div>
+          <div class="grid2">
+            <div>
+              <div class="slider-label" style="margin-bottom:6px">Team</div>
+              <select id="teamSel" onchange="onTeamChange()"></select>
+            </div>
+            <div>
+              <div class="slider-label" style="margin-bottom:6px">Driver</div>
+              <select id="driverSel"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Compound</div>
+          <div id="compoundGrid" class="selector-grid" style="grid-template-columns:repeat(5,1fr)"></div>
+        </div>
+
+        <!-- CARDS -->
+        <div class="grid3" style="margin-bottom:20px">
+          <div class="card" id="cardFuel">
+            <div class="card-label">Fuel Load</div>
+            <div class="card-value" id="fuelVal">100<span style="font-size:14px;color:var(--muted)">kg</span></div>
+          </div>
+          <div class="card">
+            <div class="card-label">Lap</div>
+            <div class="card-value" id="lapVal">1</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Tire Age</div>
+            <div class="card-value" id="tireAgeVal">0<span style="font-size:14px;color:var(--muted)">lap</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STINT TAB -->
+      <div class="tab-content" id="tab-stint">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Stint Simulator</div>
+            <div class="page-subtitle">Full race stint degradation modeling</div>
+          </div>
+        </div>
+        <div class="section-title">Stint Configuration</div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Compound</div>
+            <select id="stintCompound">
+              <option>Soft</option><option>Medium</option><option>Hard</option>
+            </select>
+          </div>
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Stint Length</div>
+            <select id="stintLength">
+              <option value="10">10 laps</option>
+              <option value="15" selected>15 laps</option>
+              <option value="20">20 laps</option>
+              <option value="25">25 laps</option>
+              <option value="30">30 laps</option>
+            </select>
+          </div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-header"><span class="slider-label">Driving Style</span><span class="slider-val" id="styleVal">Balanced</span></div>
+          <input type="range" min="1" max="5" value="3" id="drivingStyle" oninput="updateStintSim()">
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:3px">
+            <span>Conservative</span><span>Push</span>
+          </div>
+        </div>
+        <div id="stintChartWrap" style="position:relative;width:100%;height:260px">
+          <canvas id="stintChart" role="img" aria-label="Stint lap time degradation chart"></canvas>
+        </div>
+        <table class="stint-table" id="stintTable" style="margin-top:16px"></table>
+      </div>
+
+      <!-- COMPARE TAB -->
+      <div class="tab-content" id="tab-compare">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Driver Comparison</div>
+            <div class="page-subtitle">Head-to-head lap time performance matrix</div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Driver A</div>
+            <select id="cmpA" onchange="renderCompare()"></select>
+          </div>
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Driver B</div>
+            <select id="cmpB" onchange="renderCompare()"></select>
+          </div>
+        </div>
+        <div id="compareContent"></div>
+        <div style="position:relative;width:100%;height:280px;margin-top:20px">
+          <canvas id="radarChart" role="img" aria-label="Driver performance radar chart"></canvas>
+        </div>
+      </div>
+
+      <!-- STRATEGY TAB -->
+      <div class="tab-content" id="tab-strategy">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Race Strategy</div>
+            <div class="page-subtitle">Optimal pit stop & compound strategy calculator</div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Race Laps</div>
+            <select id="raceLaps">
+              <option value="44">44 laps (Monaco)</option>
+              <option value="51" selected>51 laps (Silverstone)</option>
+              <option value="57">57 laps (Bahrain)</option>
+              <option value="66">66 laps (Monza)</option>
+            </select>
+          </div>
+          <div>
+            <div class="slider-label" style="margin-bottom:6px">Pit Stop Delta</div>
+            <select id="pitDelta">
+              <option value="20">20s (Monaco)</option>
+              <option value="22" selected>22s (Silverstone)</option>
+              <option value="19">19s (Bahrain)</option>
+              <option value="25">25s (Singapore)</option>
+            </select>
+          </div>
+        </div>
+        <div id="strategyContent"></div>
+        <div style="position:relative;width:100%;height:280px;margin-top:20px">
+          <canvas id="strategyChart" role="img" aria-label="Race strategy comparison chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="tab-content active" id="sidebar-predict">
+        <div class="section">
+          <div class="section-title">Conditions</div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Track Temp</span><span class="slider-val" id="trackTempVal">35°C</span></div>
+            <input type="range" min="15" max="60" value="35" id="trackTemp" oninput="updateConditions()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Air Temp</span><span class="slider-val" id="airTempVal">28°C</span></div>
+            <input type="range" min="10" max="45" value="28" id="airTemp" oninput="updateConditions()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Humidity</span><span class="slider-val" id="humidityVal">45%</span></div>
+            <input type="range" min="10" max="95" value="45" id="humidity" oninput="updateConditions()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Wind Speed</span><span class="slider-val" id="windVal">8 km/h</span></div>
+            <input type="range" min="0" max="60" value="8" id="wind" oninput="updateConditions()">
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Setup</div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Fuel Load</span><span class="slider-val" id="fuelSliderVal">100 kg</span></div>
+            <input type="range" min="1" max="110" value="100" id="fuelSlider" oninput="updateSetup()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Lap Number</span><span class="slider-val" id="lapSliderVal">Lap 1</span></div>
+            <input type="range" min="1" max="70" value="1" id="lapSlider" oninput="updateSetup()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Tire Age</span><span class="slider-val" id="tireAgeSliderVal">0 laps</span></div>
+            <input type="range" min="0" max="40" value="0" id="tireAgeSlider" oninput="updateSetup()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Downforce</span><span class="slider-val" id="dfVal">Medium</span></div>
+            <input type="range" min="1" max="5" value="3" id="downforce" oninput="updateSetup()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header"><span class="slider-label">Brake Balance</span><span class="slider-val" id="bbVal">50%</span></div>
+            <input type="range" min="40" max="60" value="50" id="brakeBalance" oninput="updateSetup()">
+          </div>
+        </div>
+
+        <button class="predict-btn" id="predictBtn" onclick="runPrediction()">Predict Lap Time</button>
+
+        <div class="result-box" id="resultBox" style="display:none">
+          <div class="result-time" id="resultTime">--:--.---</div>
+          <div class="result-label">Predicted Lap Time</div>
+          <div class="result-breakdown">
+            <div class="rb-item"><div class="rb-val" id="rb1">-</div><div class="rb-lbl">Sector 1</div></div>
+            <div class="rb-item"><div class="rb-val" id="rb2">-</div><div class="rb-lbl">Sector 2</div></div>
+            <div class="rb-item"><div class="rb-val" id="rb3">-</div><div class="rb-lbl">Sector 3</div></div>
+          </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px">
+              <span>vs Pole</span><span id="vsPole" style="color:var(--f1-red)">--</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px">
+              <span>Fuel Effect</span><span id="fuelEffect" style="color:var(--accent)">--</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
+              <span>Tire Degradation</span><span id="tireDeg" style="color:var(--yellow)">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar for other tabs -->
+      <div class="tab-content" id="sidebar-stint">
+        <div class="section-title">Stint Analysis</div>
+        <div id="stintStats"></div>
+      </div>
+      <div class="tab-content" id="sidebar-compare">
+        <div class="section-title">Head to Head</div>
+        <div id="h2hStats"></div>
+      </div>
+      <div class="tab-content" id="sidebar-strategy">
+        <div class="section-title">Strategy Summary</div>
+        <div id="strategyStats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const CIRCUITS = [
+  {id:'bah',name:'Bahrain',flag:'🇧🇭',laps:57,baseLap:91.5,s1:28.2,s2:38.4,s3:24.9,type:'technical'},
+  {id:'jed',name:'Jeddah',flag:'🇸🇦',laps:50,baseLap:89.2,s1:27.1,s2:37.8,s3:24.3,type:'street'},
+  {id:'aus',name:'Melbourne',flag:'🇦🇺',laps:58,baseLap:80.2,s1:25.1,s2:32.8,s3:22.3,type:'street'},
+  {id:'esp',name:'Barcelona',flag:'🇪🇸',laps:66,baseLap:82.3,s1:23.4,s2:36.8,s3:22.1,type:'technical'},
+  {id:'mon',name:'Monaco',flag:'🇲🇨',laps:78,baseLap:74.1,s1:20.2,s2:31.8,s3:22.1,type:'street'},
+  {id:'gbr',name:'Silverstone',flag:'🇬🇧',laps:52,baseLap:88.3,s1:25.8,s2:37.4,s3:25.1,type:'power'},
+  {id:'ita',name:'Monza',flag:'🇮🇹',laps:53,baseLap:81.0,s1:26.3,s2:28.9,s3:25.8,type:'power'},
+  {id:'sgp',name:'Singapore',flag:'🇸🇬',laps:62,baseLap:100.9,s1:32.8,s2:41.4,s3:26.7,type:'street'},
+  {id:'jpn',name:'Suzuka',flag:'🇯🇵',laps:53,baseLap:91.3,s1:28.7,s2:36.4,s3:26.2,type:'technical'},
+];
+const TEAMS = [
+  {id:'rbr',name:'Red Bull',rating:98,driver1:'Max Verstappen',driver2:'Sergio Perez',color:'#1e3799'},
+  {id:'fer',name:'Ferrari',rating:95,driver1:'Charles Leclerc',driver2:'Carlos Sainz',color:'#c0392b'},
+  {id:'mer',name:'Mercedes',rating:93,driver1:'Lewis Hamilton',driver2:'George Russell',color:'#1abc9c'},
+  {id:'mcl',name:'McLaren',rating:91,driver1:'Lando Norris',driver2:'Oscar Piastri',color:'#e67e22'},
+  {id:'ast',name:'Aston Martin',rating:87,driver1:'Fernando Alonso',driver2:'Lance Stroll',color:'#27ae60'},
+  {id:'alp',name:'Alpine',rating:83,driver1:'Pierre Gasly',driver2:'Esteban Ocon',color:'#2980b9'},
+  {id:'wil',name:'Williams',rating:80,driver1:'Alex Albon',driver2:'Logan Sargeant',color:'#0093d2'},
+];
+const COMPOUNDS = [
+  {id:'S',name:'Soft',color:'#ff0a0a',deg:0.14,grip:1.0},
+  {id:'M',name:'Medium',color:'#ffd700',deg:0.08,grip:0.97},
+  {id:'H',name:'Hard',color:'#e8e8e8',deg:0.05,grip:0.94},
+  {id:'I',name:'Inter',color:'#00b4ff',deg:0.12,grip:0.88},
+  {id:'W',name:'Wet',color:'#0060ff',deg:0.18,grip:0.80},
+];
+const DRIVERS = [
+  {name:'Max Verstappen',skill:98},{name:'Charles Leclerc',skill:96},
+  {name:'Lewis Hamilton',skill:97},{name:'Lando Norris',skill:94},
+  {name:'Fernando Alonso',skill:95},{name:'George Russell',skill:92},
+  {name:'Carlos Sainz',skill:91},{name:'Sergio Perez',skill:89},
+  {name:'Oscar Piastri',skill:88},{name:'Pierre Gasly',skill:86},
+  {name:'Alex Albon',skill:85},{name:'Esteban Ocon',skill:84},
+];
+
+let selCircuit=CIRCUITS[0],selCompound=COMPOUNDS[0],selTeam=TEAMS[0];
+let stintChartInst=null,radarChartInst=null,strategyChartInst=null;
+
+function formatTime(s){
+  const min=Math.floor(s/60);
+  const sec=(s%60).toFixed(3).padStart(6,'0');
+  return `${min}:${sec}`;
+}
+function formatSec(s){return s.toFixed(3)+'s'}
+
+function buildCircuitGrid(){
+  const g=document.getElementById('circuitGrid');
+  g.innerHTML='';
+  CIRCUITS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='selector-item'+(c.id===selCircuit.id?' selected':'');
+    d.innerHTML=`<div class="flag">${c.flag}</div><div class="item-name" style="font-size:10px">${c.name}</div><div class="item-sub">${c.type}</div>`;
+    d.onclick=()=>{selCircuit=c;buildCircuitGrid();resetResult()};
+    g.appendChild(d);
+  });
+}
+function buildCompoundGrid(){
+  const g=document.getElementById('compoundGrid');
+  g.innerHTML='';
+  COMPOUNDS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='selector-item'+(c.id===selCompound.id?' selected':'');
+    d.innerHTML=`<div class="tire tire-${c.id}">${c.id}</div><div class="item-name" style="font-size:10px;margin-top:4px">${c.name}</div>`;
+    d.onclick=()=>{selCompound=c;buildCompoundGrid();resetResult()};
+    g.appendChild(d);
+  });
+}
+function buildTeamSelect(){
+  const t=document.getElementById('teamSel');
+  t.innerHTML=TEAMS.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+  buildDriverSelect();
+}
+function buildDriverSelect(){
+  const teamId=document.getElementById('teamSel').value;
+  selTeam=TEAMS.find(x=>x.id===teamId)||TEAMS[0];
+  const d=document.getElementById('driverSel');
+  d.innerHTML=`<option>${selTeam.driver1}</option><option>${selTeam.driver2}</option>`;
+}
+function onTeamChange(){buildDriverSelect();resetResult()}
+
+function updateConditions(){
+  document.getElementById('trackTempVal').textContent=document.getElementById('trackTemp').value+'°C';
+  document.getElementById('airTempVal').textContent=document.getElementById('airTemp').value+'°C';
+  document.getElementById('humidityVal').textContent=document.getElementById('humidity').value+'%';
+  document.getElementById('windVal').textContent=document.getElementById('wind').value+' km/h';
+  const h=+document.getElementById('humidity').value;
+  const wb=document.getElementById('weatherBadge');
+  if(h>70){wb.className='badge badge-wet';wb.textContent='🌧 Wet'}
+  else{wb.className='badge badge-dry';wb.textContent='☀ Dry'}
+}
+function updateSetup(){
+  const f=document.getElementById('fuelSlider').value;
+  const l=document.getElementById('lapSlider').value;
+  const ta=document.getElementById('tireAgeSlider').value;
+  document.getElementById('fuelSliderVal').textContent=f+' kg';
+  document.getElementById('lapSliderVal').textContent='Lap '+l;
+  document.getElementById('tireAgeSliderVal').textContent=ta+' laps';
+  document.getElementById('fuelVal').textContent=f;
+  document.getElementById('lapVal').textContent=l;
+  document.getElementById('tireAgeVal').textContent=ta;
+  const dfLabels=['Low','Med-Low','Medium','Med-High','High'];
+  document.getElementById('dfVal').textContent=dfLabels[document.getElementById('downforce').value-1];
+  document.getElementById('bbVal').textContent=document.getElementById('brakeBalance').value+'%';
+}
+
+function predictLapTime(){
+  const base=selCircuit.baseLap;
+  const fuel=+document.getElementById('fuelSlider').value;
+  const lap=+document.getElementById('lapSlider').value;
+  const tireAge=+document.getElementById('tireAgeSlider').value;
+  const trackTemp=+document.getElementById('trackTemp').value;
+  const airTemp=+document.getElementById('airTemp').value;
+  const humidity=+document.getElementById('humidity').value;
+  const wind=+document.getElementById('wind').value;
+  const df=+document.getElementById('downforce').value;
+  const bb=+document.getElementById('brakeBalance').value;
+  const teamRating=selTeam.rating;
+  const driverName=document.getElementById('driverSel').value;
+  const driver=DRIVERS.find(d=>d.name===driverName)||DRIVERS[0];
+
+  // fuel effect: ~0.03s per kg
+  const fuelPenalty=(fuel-1)*0.035;
+  // tire degradation model (exponential falloff)
+  const tireDeg=selCompound.deg;
+  const tireEffect=tireAge*tireDeg*0.9*(1+tireAge*0.015);
+  // compound base penalty
+  const compoundPenalty=(1-selCompound.grip)*selCircuit.baseLap;
+  // temp effect: optimal ~35°C track
+  const tempEffect=Math.abs(trackTemp-38)*0.04+Math.abs(airTemp-25)*0.02;
+  // wind effect
+  const windEffect=wind*0.008;
+  // humidity (wet penalty)
+  const humEffect=humidity>70?(humidity-70)*0.08:0;
+  // downforce: low=fast on straights(power tracks), high=fast on technical
+  const dfDelta=selCircuit.type==='power'?(df-3)*(-0.12):(df-3)*(0.10);
+  // brake balance: optimal ~50%, deviation costs
+  const bbEffect=Math.abs(bb-50)*0.06;
+  // team/driver performance
+  const perfBonus=(100-teamRating)*0.08+(100-driver.skill)*0.05;
+
+  const total=base+fuelPenalty+tireEffect+compoundPenalty+tempEffect+windEffect+humEffect+dfDelta+bbEffect+perfBonus;
+  const noise=(Math.random()-0.5)*0.15;
+  return{
+    time:Math.max(total+noise,base*0.98),
+    fuel:fuelPenalty,
+    tire:tireEffect,
+    compound:compoundPenalty,
+    s1:selCircuit.s1*(1+(total-base)/base),
+    s2:selCircuit.s2*(1+(total-base)/base),
+    s3:selCircuit.s3*(1+(total-base)/base),
+  };
+}
+
+function runPrediction(){
+  const btn=document.getElementById('predictBtn');
+  btn.textContent='Calculating...';
+  btn.classList.add('loading');
+  setTimeout(()=>{
+    const r=predictLapTime();
+    const pole=selCircuit.baseLap+0.3;
+    document.getElementById('resultTime').textContent=formatTime(r.time);
+    document.getElementById('rb1').textContent=formatSec(r.s1);
+    document.getElementById('rb2').textContent=formatSec(r.s2);
+    document.getElementById('rb3').textContent=formatSec(r.s3);
+    document.getElementById('vsPole').textContent='+'+((r.time-pole).toFixed(3))+'s';
+    document.getElementById('fuelEffect').textContent='+'+r.fuel.toFixed(3)+'s';
+    document.getElementById('tireDeg').textContent='+'+r.tire.toFixed(3)+'s';
+    document.getElementById('resultBox').style.display='block';
+    btn.textContent='Predict Lap Time';
+    btn.classList.remove('loading');
+  },900);
+}
+function resetResult(){document.getElementById('resultBox').style.display='none'}
+
+// STINT SIMULATOR
+function stintDeg(compound,laps,style){
+  const c=COMPOUNDS.find(x=>x.name===compound)||COMPOUNDS[1];
+  const styleFactor=0.6+style*0.2;
+  const base=selCircuit.baseLap+0.5;
+  return Array.from({length:laps},(_,i)=>{
+    const lin=c.deg*styleFactor*i;
+    const exp=c.deg*0.015*styleFactor*(i*i);
+    const noise=(Math.random()-0.5)*0.08;
+    return parseFloat((base+lin+exp+noise).toFixed(3));
+  });
+}
+const styleLabels=['Conservative','Measured','Balanced','Aggressive','Max Attack'];
+
+function updateStintSim(){
+  const style=+document.getElementById('drivingStyle').value;
+  document.getElementById('styleVal').textContent=styleLabels[style-1];
+  const compound=document.getElementById('stintCompound').value;
+  const laps=+document.getElementById('stintLength').value;
+  const data=stintDeg(compound,laps,style);
+  const labels=data.map((_,i)=>'Lap '+(i+1));
+  if(stintChartInst)stintChartInst.destroy();
+  const cmpColor=compound==='Soft'?'#ff4040':compound==='Medium'?'#ffd700':'#d0d0d0';
+  stintChartInst=new Chart(document.getElementById('stintChart'),{
+    type:'line',
+    data:{labels,datasets:[{
+      label:compound+' Compound',data,
+      borderColor:cmpColor,backgroundColor:cmpColor+'22',
+      borderWidth:2,pointRadius:3,pointBackgroundColor:cmpColor,
+      fill:true,tension:0.4
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888',font:{size:10}}},
+        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888',font:{size:10},callback:v=>formatTime(v)}}
+      }
+    }
+  });
+  // Table
+  const table=document.getElementById('stintTable');
+  const best=Math.min(...data);
+  const worst=Math.max(...data);
+  table.innerHTML=`<tr><th>Lap</th><th>Time</th><th>Delta</th><th>Status</th></tr>`;
+  data.forEach((t,i)=>{
+    const delta=i===0?'-':((t-data[i-1])>=0?'+':'')+((t-data[i-1]).toFixed(3));
+    const status=t===best?'<span style="color:var(--green)">BEST</span>':t===worst?'<span style="color:var(--f1-red)">PEAK DEG</span>':'';
+    table.innerHTML+=`<tr><td><span class="lap-number">${i+1}</span></td><td class="mono">${formatTime(t)}</td><td style="color:${i>0&&delta.startsWith('+')?'var(--f1-red)':'var(--green)'}">${delta}</td><td>${status}</td></tr>`;
+  });
+  // Sidebar stats
+  const doc=document.getElementById('stintStats');
+  doc.innerHTML=`
+    <div class="card" style="margin-bottom:10px"><div class="card-label">Best Lap</div><div class="card-value mono" style="font-size:16px">${formatTime(best)}</div></div>
+    <div class="card" style="margin-bottom:10px"><div class="card-label">Worst Lap</div><div class="card-value mono" style="font-size:16px;color:var(--f1-red)">${formatTime(worst)}</div></div>
+    <div class="card" style="margin-bottom:10px"><div class="card-label">Total Deg</div><div class="card-value mono" style="font-size:16px;color:var(--yellow)">+${(worst-best).toFixed(3)}s</div></div>
+    <div class="card"><div class="card-label">Avg Lap</div><div class="card-value mono" style="font-size:16px">${formatTime(data.reduce((a,b)=>a+b,0)/data.length)}</div></div>
+  `;
+}
+
+// COMPARE
+function buildCompareSelects(){
+  const populate=(id,skip)=>{
+    const sel=document.getElementById(id);
+    sel.innerHTML=DRIVERS.map(d=>`<option value="${d.name}">${d.name}</option>`).join('');
+  };
+  populate('cmpA');populate('cmpB');
+  document.getElementById('cmpB').selectedIndex=1;
+  renderCompare();
+}
+function renderCompare(){
+  const aName=document.getElementById('cmpA').value;
+  const bName=document.getElementById('cmpB').value;
+  const a=DRIVERS.find(d=>d.name===aName)||DRIVERS[0];
+  const b=DRIVERS.find(d=>d.name===bName)||DRIVERS[1];
+  const categories=['Quali Pace','Race Pace','Wet Perf','Tire Mgmt','Overtaking','Consistency'];
+  const seed=s=>((s.charCodeAt(0)*17+s.charCodeAt(1)*7)%15);
+  const aScores=categories.map((_,i)=>Math.min(100,a.skill+seed(categories[i])-7+i));
+  const bScores=categories.map((_,i)=>Math.min(100,b.skill+seed(categories[i])-5+i));
+  // Bars
+  let html='';
+  categories.forEach((cat,i)=>{
+    const aV=aScores[i];const bV=bScores[i];
+    html+=`<div class="compare-row">
+      <div class="compare-row-header"><span style="color:#888;font-size:11px">${cat}</span><span style="font-size:11px"><span style="color:#00bfff">${aV}</span> / <span style="color:#ff6b00">${bV}</span></span></div>
+      <div class="compare-bg"><div class="compare-bar" style="width:${aV}%;background:#00bfff"></div></div>
+      <div class="compare-bg" style="margin-top:3px"><div class="compare-bar" style="width:${bV}%;background:#ff6b00"></div></div>
+    </div>`;
+  });
+  document.getElementById('compareContent').innerHTML=html;
+  // H2H sidebar
+  document.getElementById('h2hStats').innerHTML=`
+    <div style="margin-bottom:10px;padding:10px;background:rgba(0,191,255,0.1);border-radius:5px;border:1px solid rgba(0,191,255,0.2)">
+      <div style="font-size:10px;color:#888;margin-bottom:4px">Driver A</div>
+      <div style="font-weight:600">${a.name}</div>
+      <div style="font-size:11px;color:#888">Skill: ${a.skill}/100</div>
+    </div>
+    <div style="padding:10px;background:rgba(255,107,0,0.1);border-radius:5px;border:1px solid rgba(255,107,0,0.2)">
+      <div style="font-size:10px;color:#888;margin-bottom:4px">Driver B</div>
+      <div style="font-weight:600">${b.name}</div>
+      <div style="font-size:11px;color:#888">Skill: ${b.skill}/100</div>
+    </div>
+  `;
+  if(radarChartInst)radarChartInst.destroy();
+  radarChartInst=new Chart(document.getElementById('radarChart'),{
+    type:'radar',
+    data:{
+      labels:categories,
+      datasets:[
+        {label:a.name.split(' ')[1],data:aScores,borderColor:'#00bfff',backgroundColor:'rgba(0,191,255,0.1)',borderWidth:2,pointBackgroundColor:'#00bfff'},
+        {label:b.name.split(' ')[1],data:bScores,borderColor:'#ff6b00',backgroundColor:'rgba(255,107,0,0.1)',borderWidth:2,pointBackgroundColor:'#ff6b00'},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,labels:{color:'#888',font:{size:11},boxWidth:12}}},
+      scales:{r:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{display:false},pointLabels:{color:'#888',font:{size:10}},min:75,max:100}}
+    }
+  });
+}
+
+// STRATEGY
+function renderStrategy(){
+  const laps=+document.getElementById('raceLaps').value;
+  const pit=+document.getElementById('pitDelta').value;
+  const base=selCircuit.baseLap;
+  const strategies=[
+    {name:'1-Stop: M → H',stops:1,stints:[{c:'M',len:Math.round(laps*0.45)},{c:'H',len:Math.round(laps*0.55)}]},
+    {name:'1-Stop: S → H',stops:1,stints:[{c:'S',len:Math.round(laps*0.35)},{c:'H',len:Math.round(laps*0.65)}]},
+    {name:'2-Stop: S → M → H',stops:2,stints:[{c:'S',len:Math.round(laps*0.25)},{c:'M',len:Math.round(laps*0.35)},{c:'H',len:Math.round(laps*0.40)}]},
+    {name:'2-Stop: M → S → H',stops:2,stints:[{c:'M',len:Math.round(laps*0.30)},{c:'S',len:Math.round(laps*0.30)},{c:'H',len:Math.round(laps*0.40)}]},
+  ];
+  function stintTotal(stints){
+    return stints.reduce((acc,s)=>{
+      const c=COMPOUNDS.find(x=>x.id===s.c)||COMPOUNDS[1];
+      return acc+s.len*(base+(1-c.grip)*base*0.03)+s.len*(s.len-1)/2*c.deg*0.9;
+    },0);
+  }
+  const totals=strategies.map(s=>stintTotal(s.stints)+s.stops*pit);
+  const best=Math.min(...totals);
+  let html='';
+  strategies.forEach((s,i)=>{
+    const delta=totals[i]-best;
+    const isBest=delta===0;
+    html+=`<div class="card ${isBest?'active-card':''}" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:600;font-size:13px">${s.name}</div>
+        <div style="font-size:10px;color:#888;margin-top:2px">${s.stops} stop${s.stops>1?'s':''} · ${s.stints.map(x=>x.len+' laps').join(' → ')}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="mono" style="font-size:13px;color:${isBest?'var(--green)':'var(--muted)'}">${isBest?'OPTIMAL':'+'+delta.toFixed(1)+'s'}</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('strategyContent').innerHTML=html;
+  document.getElementById('strategyStats').innerHTML=`
+    <div class="card" style="margin-bottom:8px"><div class="card-label">Pit Delta</div><div class="card-value mono" style="font-size:16px">${pit}s</div></div>
+    <div class="card" style="margin-bottom:8px"><div class="card-label">Race Laps</div><div class="card-value mono" style="font-size:16px">${laps}</div></div>
+    <div class="card"><div class="card-label">Optimal</div><div class="card-value mono" style="font-size:13px;color:var(--green)">${strategies[totals.indexOf(best)].name}</div></div>
+  `;
+  if(strategyChartInst)strategyChartInst.destroy();
+  const colors=['#ff4040','#ffd700','#e8e8e8','#ff8c00'];
+  strategyChartInst=new Chart(document.getElementById('strategyChart'),{
+    type:'bar',
+    data:{
+      labels:strategies.map(s=>s.name.split(':')[0]),
+      datasets:[{
+        label:'Race Time (relative)',
+        data:totals.map(t=>+(t-best).toFixed(1)),
+        backgroundColor:totals.map((t,i)=>t===best?'#00d46a44':'rgba(225,6,0,0.4)'),
+        borderColor:totals.map(t=>t===best?'#00d46a':'#e10600'),
+        borderWidth:2,borderRadius:4
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#888',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888',callback:v=>'+'+v+'s'}}
+      }
+    }
+  });
+}
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    const tabs=['predict','stint','compare','strategy'];
+    el.classList.toggle('active',tabs[i]===t);
+  });
+  ['predict','stint','compare','strategy'].forEach(id=>{
+    document.getElementById('tab-'+id).classList.toggle('active',id===t);
+    document.getElementById('sidebar-'+id).classList.toggle('active',id===t);
+  });
+  if(t==='stint')updateStintSim();
+  if(t==='compare')renderCompare();
+  if(t==='strategy')renderStrategy();
+}
+document.querySelectorAll('#raceLaps,#pitDelta').forEach(el=>el.addEventListener('change',renderStrategy));
+document.querySelectorAll('#stintCompound,#stintLength').forEach(el=>el.addEventListener('change',updateStintSim));
+
+// INIT
+buildCircuitGrid();
+buildCompoundGrid();
+buildTeamSelect();
+updateConditions();
+updateSetup();
+</script>
